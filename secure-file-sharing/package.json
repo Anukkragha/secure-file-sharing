@@ -1,0 +1,42 @@
+{
+  "name": "secure-file-sharing",
+  "version": "1.0.0",
+  "description": "Secure File Sharing Using Cryptography — Hybrid AES-256-GCM + RSA-3072-OAEP (SHA-256) web application built with Node.js, Express, SQLite, and Bootstrap 5.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/init-db.js",
+    "test": "node tests/run-tests.js",
+    "package": "node scripts/create-zip.js"
+  },
+  "keywords": [
+    "cryptography",
+    "aes-256-gcm",
+    "rsa-oaep",
+    "secure-file-sharing",
+    "argon2id",
+    "cybersecurity",
+    "express",
+    "sqlite"
+  ],
+  "author": "B.Tech CSE (Networks) Academic Project",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "argon2": "^0.41.1",
+    "better-sqlite3": "^12.11.1",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.5.0"
+  },
+  "allowScripts": {
+    "argon2@0.41.1": true,
+    "better-sqlite3@12.11.1": true
+  }
+}

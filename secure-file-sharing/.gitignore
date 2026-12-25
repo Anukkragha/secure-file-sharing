@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Database files containing user data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Uploaded encrypted files & temp data
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/*.db
+storage/*.db-wal
+storage/*.db-shm
+storage/*.sqlite
+
+# Private keys & certificates
+*.key
+*.pem
+*.p12
+*.pfx
+private_keys/
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Generated archives
+*.zip

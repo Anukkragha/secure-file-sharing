@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share &amp; Manage Access — CipherVault</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="cv-app" class="cv-app">
+    <main id="cv-page-content">
+      <div class="mb-4">
+        <h2 class="h4 font-display fw-bold mb-1">Share File &amp; Manage Access</h2>
+        <p class="text-secondary small mb-0">
+          Re-wrap a file's AES-256 key under a recipient's RSA-3072 public key, or revoke access immediately.
+        </p>
+      </div>
+
+      <ul class="nav nav-tabs mb-4" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="share-tab" data-bs-toggle="tab" data-bs-target="#tab-share" type="button" role="tab">
+            <i class="bi bi-send-plus me-1"></i>Share a File
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="manage-tab" data-bs-toggle="tab" data-bs-target="#tab-manage" type="button" role="tab">
+            <i class="bi bi-people me-1"></i>Manage Shared Access
+            <span class="cv-badge emerald ms-1" id="shares-total-count">0</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tab-share" role="tabpanel">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <form class="cv-card" id="share-form">
+                <div class="mb-3">
+                  <label for="share-file-select" class="form-label">1. Select File to Share</label>
+                  <select class="form-select" id="share-file-select" required>
+                    <option value="">Loading your encrypted files...</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="recipient-search" class="form-label">2. Search &amp; Select Recipient</label>
+                  <div class="input-group mb-2">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="recipient-search" placeholder="Search by name, username, or email...">
+                  </div>
+                  <div class="cv-recipient-list" id="recipient-list">
+                    <div class="p-3 text-center text-muted small">Loading registered users...</div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="share-expires" class="form-label">Expiration (Optional)</label>
+                    <input type="datetime-local" class="form-control" id="share-expires">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="share-notes" class="form-label">Note for Recipient (Optional)</label>
+                    <input type="text" class="form-control" id="share-notes" maxlength="240" placeholder="e.g., Network lab report PDF">
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="share-password" class="form-label">3. Confirm Your Password to Unlock Private Key</label>
+                  <input type="password" class="form-control" id="share-password" required placeholder="Required to unwrap and re-wrap the AES-256 key" autocomplete="current-password">
+                  <div class="small text-muted mt-1">
+                    Your password temporarily unlocks your RSA-3072 private key in memory to re-wrap only the 32-byte AES file key for the recipient.
+                  </div>
+                </div>
+
+                <div id="share-error" class="alert alert-danger py-2 small d-none" role="alert"></div>
+
+                <button type="submit" class="btn btn-emerald w-100" id="share-submit">
+                  <i class="bi bi-shield-lock-fill me-1"></i>Share Encrypted File
+                </button>
+              </form>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="cv-card mb-3 d-none" id="selected-recipient-box" style="border-color:rgba(16,185,129,0.35);">
+                <div class="small text-emerald fw-semibold mb-2"><i class="bi bi-person-check-fill me-1"></i>Selected Recipient</div>
+                <div class="fw-semibold" id="sel-recip-name"></div>
+                <div class="small text-muted mb-2" id="sel-recip-email"></div>
+                <div class="small text-muted mb-1">RSA-3072 Public Key Fingerprint (Verify out-of-band)</div>
+                <div class="cv-code-box py-2" id="sel-recip-fp"></div>
+              </div>
+
+              <div class="cv-card">
+                <h3 class="h6 font-display fw-semibold mb-3"><i class="bi bi-diagram-3 text-info-cv me-2"></i>How Hybrid Sharing Works</h3>
+                <ol class="small text-secondary ps-3 mb-0 d-flex flex-column gap-2">
+                  <li>Owner unlocks their RSA-3072 private key in memory using their password.</li>
+                  <li>Server unwraps the file's 32-byte AES-256 key using RSA-OAEP-SHA256.</li>
+                  <li>Server immediately re-wraps that AES key using the recipient's RSA-3072 public key.</li>
+                  <li>The encrypted file itself is never duplicated or decrypted during sharing.</li>
+                  <li>Plaintext keys are zeroed from memory as soon as the request completes.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-manage" role="tabpanel">
+          <div class="cv-table-wrap">
+            <div class="table-responsive">
+              <table class="cv-table">
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Shared With</th>
+                    <th>Status</th>
+                    <th>Shared On</th>
+                    <th>Expires</th>
+                    <th class="text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="shares-manage-body">
+                  <tr>
+                    <td colspan="6" class="text-center py-4 text-muted">Loading shared records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/share.js"></script>
+</body>
+</html>

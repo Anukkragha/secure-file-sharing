@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Keys — CipherVault</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="cv-app" class="cv-app">
+    <main id="cv-page-content">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="cv-card mb-4">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div class="cv-avatar" style="width:52px;height:52px;font-size:1.2rem;" id="prof-avatar">U</div>
+              <div>
+                <h2 class="h5 font-display fw-bold mb-0" id="prof-fullname">—</h2>
+                <div class="text-muted small" id="prof-username">@—</div>
+              </div>
+            </div>
+            <div class="small d-flex flex-column gap-2 pt-2" style="border-top:1px solid var(--cv-border);">
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Email</span>
+                <span id="prof-email">—</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Member Since</span>
+                <span id="prof-created">—</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Key Pair Type</span>
+                <span class="cv-badge emerald">RSA-3072</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span class="text-muted">Private Key Protection</span>
+                <span class="cv-badge info">Argon2id + AES-256-GCM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-card">
+            <h3 class="h6 font-display fw-semibold mb-1"><i class="bi bi-key text-warning me-2"></i>Change Password</h3>
+            <p class="small text-muted mb-3">
+              Changing your password safely unlocks and re-encrypts your RSA-3072 private key under a fresh Argon2id-derived KEK so all existing shared files remain decryptable.
+            </p>
+            <form id="change-password-form">
+              <div class="mb-2">
+                <label for="cp-current" class="form-label">Current Password</label>
+                <input type="password" class="form-control" id="cp-current" required autocomplete="current-password">
+              </div>
+              <div class="mb-2">
+                <label for="cp-new" class="form-label">New Password</label>
+                <input type="password" class="form-control" id="cp-new" required autocomplete="new-password" placeholder="Min 8 chars, upper/lower/digit/symbol">
+              </div>
+              <div class="mb-3">
+                <label for="cp-confirm" class="form-label">Confirm New Password</label>
+                <input type="password" class="form-control" id="cp-confirm" required autocomplete="new-password">
+              </div>
+              <div id="cp-error" class="alert alert-danger py-2 small d-none" role="alert"></div>
+              <button type="submit" class="btn btn-emerald w-100" id="cp-submit">
+                <i class="bi bi-key-fill me-1"></i>Update Password &amp; Re-encrypt Key
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="cv-card mb-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <h3 class="h6 font-display fw-semibold mb-0"><i class="bi bi-fingerprint text-emerald me-2"></i>Your RSA-3072 Public Key</h3>
+                <div class="small text-muted">Share your fingerprint so teammates can verify they are wrapping keys for you.</div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-slate btn-sm" id="copy-pem-btn"><i class="bi bi-clipboard me-1"></i>Copy PEM</button>
+                <button type="button" class="btn btn-soft-emerald btn-sm" id="download-pem-btn"><i class="bi bi-download me-1"></i>Export .pem</button>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="small text-muted">SHA-256 Key Fingerprint</span>
+                <button type="button" class="btn btn-link btn-sm p-0 text-emerald text-decoration-none" id="copy-fp-btn">Copy fingerprint</button>
+              </div>
+              <div class="cv-code-box py-2" id="prof-fingerprint">Loading...</div>
+            </div>
+
+            <div>
+              <div class="small text-muted mb-1">SPKI Public Key (PEM)</div>
+              <div class="cv-code-box" id="prof-pubkey-pem">Loading...</div>
+            </div>
+          </div>
+
+          <div class="cv-notice-warning">
+            <h4 class="h6 font-display fw-semibold mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>Security Model &amp; Limitations</h4>
+            <ul class="small mb-0 ps-3 d-flex flex-column gap-1">
+              <li>This application uses <strong>server-assisted hybrid encryption</strong>, not true end-to-end encryption (E2EE), because the Node.js server briefly handles plaintext bytes during upload and decryption.</li>
+              <li>Your RSA-3072 private key is never exposed in API responses or stored in plaintext.</li>
+              <li>Forgetting your password makes your encrypted private key and files unrecoverable (no backdoor).</li>
+              <li>Deploy behind HTTPS with <code>COOKIE_SECURE=true</code> and a strong <code>SESSION_SECRET</code> outside local academic testing.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

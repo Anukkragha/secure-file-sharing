@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Files — CipherVault</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="cv-app" class="cv-app">
+    <main id="cv-page-content">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+          <h2 class="h4 font-display fw-bold mb-1">My Encrypted Files</h2>
+          <p class="text-secondary small mb-0">Files you uploaded and encrypted under your RSA-3072 public key.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <div class="input-group input-group-sm" style="width:260px;">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" id="files-search" placeholder="Search filename or hash...">
+          </div>
+          <span class="cv-badge slate" id="files-count">0 files</span>
+        </div>
+      </div>
+
+      <div class="cv-table-wrap">
+        <div class="table-responsive">
+          <table class="cv-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Size</th>
+                <th>Cipher</th>
+                <th>Sharing</th>
+                <th>Uploaded</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="my-files-body">
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">Loading encrypted files...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/files.js"></script>
+</body>
+</html>

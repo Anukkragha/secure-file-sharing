@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — CipherVault</title>
+  <meta name="description" content="Sign in to your CipherVault encrypted file sharing workspace.">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="login">
+  <div class="cv-auth-wrapper">
+    <div class="cv-auth-side">
+      <a href="/" class="cv-brand">
+        <span class="cv-brand-icon"><i class="bi bi-shield-lock-fill"></i></span>
+        <span>CipherVault</span>
+      </a>
+      <div>
+        <h2 class="display-6 font-display fw-bold mb-3">Protected by design.</h2>
+        <p class="text-secondary mb-4" style="max-width:440px;">
+          Access your encrypted vault using Argon2id password verification. Your RSA-3072 private key stays encrypted at rest and is only unlocked in memory when needed.
+        </p>
+        <div class="d-flex flex-column gap-3 small text-secondary">
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-emerald"></i>Brute-force rate limiting &amp; session regeneration</div>
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-emerald"></i>CSRF synchronizer tokens &amp; HttpOnly cookies</div>
+          <div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-emerald"></i>Full AES-256-GCM integrity verification on download</div>
+        </div>
+      </div>
+      <div class="small text-muted">
+        Server-Assisted Hybrid Encryption &bull; Academic Project
+      </div>
+    </div>
+
+    <div class="cv-auth-main">
+      <div class="cv-auth-card">
+        <div class="d-lg-none mb-4">
+          <a href="/" class="cv-brand">
+            <span class="cv-brand-icon"><i class="bi bi-shield-lock-fill"></i></span>
+            <span>CipherVault</span>
+          </a>
+        </div>
+        <h1 class="h3 font-display fw-bold mb-1">Welcome back</h1>
+        <p class="text-secondary mb-4">Sign in with your username or email address.</p>
+
+        <div class="cv-card">
+          <form id="login-form" novalidate>
+            <div class="mb-3">
+              <label for="login-identifier" class="form-label">Username or Email</label>
+              <input type="text" class="form-control" id="login-identifier" required autocomplete="username" placeholder="alice or alice@example.com">
+            </div>
+            <div class="mb-3">
+              <label for="login-password" class="form-label">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="login-password" required autocomplete="current-password" placeholder="Enter your password">
+                <button class="btn btn-outline-slate" type="button" data-toggle-password="login-password" aria-label="Toggle password visibility">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div id="login-error" class="alert alert-danger py-2 small d-none" role="alert"></div>
+            <button type="submit" class="btn btn-emerald w-100 mt-2" id="login-submit">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+            </button>
+          </form>
+        </div>
+
+        <p class="text-center text-secondary small mt-4 mb-0">
+          Don't have an account yet? <a href="/register.html" class="fw-semibold">Create an account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

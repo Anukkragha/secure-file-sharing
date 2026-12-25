@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Logs — CipherVault</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="cv-app" class="cv-app">
+    <main id="cv-page-content">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+          <h2 class="h4 font-display fw-bold mb-1">Security Activity Logs</h2>
+          <p class="text-secondary small mb-0">Audit trail of authentication, uploads, sharing, downloads, revocations, and denied access attempts. No passwords or keys are ever logged.</p>
+        </div>
+        <span class="cv-badge slate" id="activity-count">0 events</span>
+      </div>
+
+      <div class="cv-card mb-3 py-3">
+        <div class="row g-2 align-items-center">
+          <div class="col-md-4">
+            <select class="form-select form-select-sm" id="activity-action-filter">
+              <option value="ALL">All Event Types</option>
+              <option value="REGISTER">Register</option>
+              <option value="LOGIN">Login</option>
+              <option value="LOGIN_FAILED">Login Failed</option>
+              <option value="LOGOUT">Logout</option>
+              <option value="UPLOAD">Upload</option>
+              <option value="SHARE">Share</option>
+              <option value="DOWNLOAD">Download</option>
+              <option value="REVOKE">Revoke</option>
+              <option value="DELETE">Delete</option>
+              <option value="PASSWORD_CHANGE">Password Change</option>
+              <option value="ACCESS_DENIED">Access Denied</option>
+              <option value="INTEGRITY_CHECK_FAILED">Integrity Failed</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="text" class="form-control" id="activity-search" placeholder="Filter by filename, username, or event details...">
+            </div>
+          </div>
+          <div class="col-md-2 d-grid">
+            <button type="button" class="btn btn-outline-slate btn-sm" id="activity-refresh">
+              <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cv-table-wrap">
+        <div class="table-responsive">
+          <table class="cv-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Details</th>
+                <th>IP Address</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="activity-body">
+              <tr>
+                <td colspan="5" class="text-center py-4 text-muted">Loading activity logs...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/activity.js"></script>
+</body>
+</html>

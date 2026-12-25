@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared With Me — CipherVault</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="cv-app" class="cv-app">
+    <main id="cv-page-content">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+          <h2 class="h4 font-display fw-bold mb-1">Shared With Me</h2>
+          <p class="text-secondary small mb-0">Encrypted files other users have shared with your RSA-3072 public key.</p>
+        </div>
+        <span class="cv-badge info" id="shared-me-count">0 files</span>
+      </div>
+
+      <div class="cv-table-wrap">
+        <div class="table-responsive">
+          <table class="cv-table">
+            <thead>
+              <tr>
+                <th>File</th>
+                <th>Owner</th>
+                <th>Size</th>
+                <th>Access Status</th>
+                <th>Shared On</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="shared-me-body">
+              <tr>
+                <td colspan="6" class="text-center py-4 text-muted">Loading shared files...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cv-notice mt-4">
+        <i class="bi bi-shield-check me-1"></i>
+        When you click <strong>Decrypt</strong>, the server verifies you still have active access, unlocks your RSA-3072 private key using your password, unwraps your personal AES-256 key, and checks the AES-256-GCM authentication tag before returning the file.
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/shared-with-me.js"></script>
+</body>
+</html>

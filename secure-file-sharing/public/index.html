@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CipherVault — Secure File Sharing Using Cryptography</title>
+  <meta name="description" content="Hybrid cryptography file sharing powered by AES-256-GCM, RSA-3072-OAEP (SHA-256), and Argon2id key protection.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body data-page="landing">
+  <nav class="cv-landing-nav py-3">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="/" class="cv-brand">
+        <span class="cv-brand-icon"><i class="bi bi-shield-lock-fill"></i></span>
+        <span>CipherVault</span>
+      </a>
+      <div class="d-flex align-items-center gap-2" id="landing-auth-cta">
+        <a href="/login.html" class="btn btn-outline-slate btn-sm">Sign In</a>
+        <a href="/register.html" class="btn btn-emerald btn-sm">Create Account</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="cv-hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <h1 class="cv-hero-title mb-3">
+              Share sensitive files with hybrid cryptography.
+            </h1>
+            <p class="lead text-secondary mb-4" style="font-size:1.05rem;">
+              Every uploaded file is encrypted with a fresh AES-256-GCM key and unique 96-bit nonce, then wrapped per recipient using RSA-3072 OAEP (SHA-256) and protected by Argon2id.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="/register.html" class="btn btn-emerald btn-lg px-4">
+                <i class="bi bi-shield-plus me-2"></i>Get Started Free
+              </a>
+              <a href="/login.html" class="btn btn-outline-slate btn-lg px-4">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+              </a>
+            </div>
+            <div class="cv-spec-strip">
+              <span><i class="bi bi-lock-fill"></i>AES-256-GCM</span>
+              <span><i class="bi bi-key-fill"></i>RSA-3072 OAEP-SHA256</span>
+              <span><i class="bi bi-cpu"></i>Argon2id (64 MiB)</span>
+              <span><i class="bi bi-shield-check"></i>128-bit Auth Tag</span>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="cv-hero-media">
+              <img src="/images/hero-vault.jpg" alt="Architectural obsidian glass vault illustrating layered hybrid cryptography">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5" style="border-top: 1px solid var(--cv-border);">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="cv-card h-100">
+              <div class="cv-stat-icon emerald mb-3"><i class="bi bi-file-earmark-lock2"></i></div>
+              <h2 class="h5 font-display fw-semibold">Authenticated File Encryption</h2>
+              <p class="text-secondary small mb-0">
+                Uploaded files are encrypted directly in memory with random 32-byte AES keys, 12-byte nonces, and file-ID AAD binding. Only opaque ciphertext reaches disk.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cv-card h-100">
+              <div class="cv-stat-icon info mb-3"><i class="bi bi-share"></i></div>
+              <h2 class="h5 font-display fw-semibold">Per-Recipient Key Wrapping</h2>
+              <p class="text-secondary small mb-0">
+                Each user owns an RSA-3072 key pair. Sharing re-wraps only the 32-byte AES key under the recipient's public key—never duplicating the encrypted file.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cv-card h-100">
+              <div class="cv-stat-icon warning mb-3"><i class="bi bi-slash-circle"></i></div>
+              <h2 class="h5 font-display fw-semibold">Instant Revocation &amp; Auditing</h2>
+              <p class="text-secondary small mb-0">
+                Revoking access flags the share record and deletes the recipient's wrapped AES key immediately. Every security action is recorded without logging secrets.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-notice mt-5">
+          <div class="d-flex align-items-start gap-2">
+            <i class="bi bi-info-circle-fill mt-1"></i>
+            <div>
+              <strong>Security Architecture Note:</strong> CipherVault implements <em>server-assisted hybrid encryption</em> for academic demonstration (B.Tech CSE — Networks). Cryptographic operations execute on the Node.js backend, so this is not true zero-knowledge end-to-end encryption. See the README for full threat model details.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 text-center text-muted small" style="border-top: 1px solid var(--cv-border);">
+    <div class="container">
+      CipherVault &bull; Secure File Sharing Using Cryptography &bull; Node.js, Express, SQLite &amp; Bootstrap 5
+    </div>
+  </footer>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth-pages.js"></script>
+</body>
+</html>

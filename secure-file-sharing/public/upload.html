@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload File — CipherVault</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="cv-app" class="cv-app">
+    <main id="cv-page-content">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="cv-card mb-4">
+            <h2 class="h5 font-display fw-semibold mb-1">Encrypt &amp; Upload a File</h2>
+            <p class="text-secondary small mb-4">
+              Plaintext files are encrypted directly in memory with a fresh random 32-byte AES-256-GCM key and 12-byte nonce before being saved as an opaque <code class="text-emerald">.enc</code> blob.
+            </p>
+
+            <input type="file" id="file-input" class="d-none">
+            <div class="cv-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a file to upload">
+              <div class="cv-dropzone-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+              <div class="fw-semibold fs-6 mb-1">Drop a file here, or click to browse</div>
+              <div class="small text-muted">Maximum file size: <strong id="upload-max-size" class="text-secondary">10 MB</strong></div>
+            </div>
+
+            <div id="selected-file-box" class="d-none mt-3 p-3 rounded d-flex align-items-center justify-content-between gap-3" style="background:#0b1118;border:1px solid var(--cv-border-strong);">
+              <div class="d-flex align-items-center gap-3 text-truncate">
+                <i id="selected-file-icon" class="bi bi-file-earmark-lock2 fs-2 text-emerald"></i>
+                <div class="text-truncate">
+                  <div class="fw-semibold text-truncate" id="selected-file-name"></div>
+                  <div class="small text-muted" id="selected-file-size"></div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline-slate btn-sm" id="clear-file-btn">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+            <div id="upload-error" class="alert alert-danger py-2 small mt-3 mb-0 d-none" role="alert"></div>
+
+            <div class="d-flex justify-content-end mt-3">
+              <button type="button" class="btn btn-emerald px-4" id="upload-submit-btn" disabled>
+                <i class="bi bi-lock-fill me-1"></i>Encrypt &amp; Upload File
+              </button>
+            </div>
+          </div>
+
+          <div class="cv-card mb-4 d-none" id="upload-progress-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold small">Hybrid Encryption Pipeline</span>
+              <span class="font-mono small text-emerald" id="upload-progress-pct">0%</span>
+            </div>
+            <div class="progress mb-3">
+              <div class="progress-bar" id="upload-progress-bar" style="width:0%"></div>
+            </div>
+            <div class="cv-stage-list">
+              <div class="cv-stage-item" id="stage-validate"><i class="bi bi-circle text-muted"></i>Validating file extension, size &amp; CSRF token</div>
+              <div class="cv-stage-item" id="stage-aes"><i class="bi bi-circle text-muted"></i>Encrypting payload with AES-256-GCM (32B key, 12B IV, AAD)</div>
+              <div class="cv-stage-item" id="stage-rsa"><i class="bi bi-circle text-muted"></i>Wrapping AES key with your RSA-3072 public key (OAEP-SHA256)</div>
+              <div class="cv-stage-item" id="stage-store"><i class="bi bi-circle text-muted"></i>Saving random-named ciphertext &amp; metadata to SQLite</div>
+            </div>
+          </div>
+
+          <div class="cv-card d-none" id="upload-result-card" style="border-color:rgba(16,185,129,0.4);">
+            <div class="d-flex align-items-center gap-2 text-emerald fw-semibold mb-3">
+              <i class="bi bi-check-circle-fill fs-5"></i>
+              <span>File Encrypted &amp; Stored Successfully</span>
+            </div>
+            <div class="row g-3 small">
+              <div class="col-md-6">
+                <div class="text-muted">Filename</div>
+                <div class="fw-semibold" id="res-filename"></div>
+              </div>
+              <div class="col-md-6">
+                <div class="text-muted">Size</div>
+                <div class="font-mono" id="res-sizes"></div>
+              </div>
+              <div class="col-12">
+                <div class="text-muted mb-1">File UUID (also bound as AES-GCM AAD)</div>
+                <div class="cv-code-box py-2" id="res-file-id"></div>
+              </div>
+              <div class="col-12">
+                <div class="text-muted mb-1">SHA-256 Integrity Checksum</div>
+                <div class="cv-code-box py-2" id="res-sha256"></div>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a href="/share.html" class="btn btn-emerald btn-sm" id="res-share-link"><i class="bi bi-share me-1"></i>Share This File</a>
+              <a href="/files.html" class="btn btn-outline-slate btn-sm"><i class="bi bi-folder2-open me-1"></i>Go to My Files</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="cv-card mb-3">
+            <h3 class="h6 font-display fw-semibold mb-3"><i class="bi bi-shield-lock text-emerald me-2"></i>Security Guarantees</h3>
+            <ul class="small text-secondary ps-3 mb-0 d-flex flex-column gap-2">
+              <li>Memory-only upload buffer: plaintext never touches server disk.</li>
+              <li>Fresh random 32-byte AES key &amp; 12-byte GCM nonce per file.</li>
+              <li>Server assigns a random UUID filename (prevents path traversal).</li>
+              <li>Executable file types (<code>.exe</code>, <code>.bat</code>, <code>.ps1</code>, <code>.php</code>, etc.) are blocked.</li>
+            </ul>
+          </div>
+          <div class="cv-card">
+            <h3 class="h6 font-display fw-semibold mb-2">Allowed Extensions</h3>
+            <p class="font-mono text-muted mb-0" style="font-size:0.75rem;line-height:1.8;" id="allowed-ext-list">
+              Loading allowed types...
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/upload.js"></script>
+</body>
+</html>

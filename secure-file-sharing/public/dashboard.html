@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CipherVault</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="cv-app" class="cv-app">
+    <main id="cv-page-content">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h2 class="h4 font-display fw-bold mb-1" id="dash-greeting">Welcome back</h2>
+          <p class="text-secondary mb-0">Overview of your encrypted vault, active shares, and recent security events.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="/share.html" class="btn btn-outline-slate btn-sm"><i class="bi bi-share me-1"></i>Share File</a>
+          <a href="/upload.html" class="btn btn-emerald btn-sm"><i class="bi bi-cloud-arrow-up me-1"></i>Upload File</a>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="cv-stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="cv-stat-label">Uploaded Files</div>
+              <div class="cv-stat-icon emerald"><i class="bi bi-file-earmark-lock2"></i></div>
+            </div>
+            <div class="cv-stat-value" id="stat-uploaded">0</div>
+            <div class="small text-muted" id="stat-storage-sub">0 B plaintext encrypted</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cv-stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="cv-stat-label">Shared By Me</div>
+              <div class="cv-stat-icon info"><i class="bi bi-send-check"></i></div>
+            </div>
+            <div class="cv-stat-value" id="stat-shared-by-me">0</div>
+            <div class="small text-muted" id="stat-revoked-sub">0 revoked share(s)</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cv-stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="cv-stat-label">Shared With Me</div>
+              <div class="cv-stat-icon warning"><i class="bi bi-inbox"></i></div>
+            </div>
+            <div class="cv-stat-value" id="stat-shared-with-me">0</div>
+            <div class="small text-muted">Active authorized files</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="cv-stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="cv-stat-label">Ciphertext Stored</div>
+              <div class="cv-stat-icon emerald"><i class="bi bi-hdd-stack"></i></div>
+            </div>
+            <div class="cv-stat-value" id="stat-encrypted-bytes" style="font-size:1.55rem;">0 B</div>
+            <div class="small text-muted">Encrypted blobs on server</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="cv-table-wrap">
+            <div class="d-flex align-items-center justify-content-between px-3 py-3" style="border-bottom:1px solid var(--cv-border);">
+              <h3 class="h6 font-display fw-semibold mb-0"><i class="bi bi-activity text-emerald me-2"></i>Recent Activity</h3>
+              <a href="/activity.html" class="small fw-medium">View all logs <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="table-responsive">
+              <table class="cv-table">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Details</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-activity-body">
+                  <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">Loading recent activity...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="cv-card mb-3">
+            <h3 class="h6 font-display fw-semibold mb-3"><i class="bi bi-shield-check text-emerald me-2"></i>Active Cryptography</h3>
+            <div class="d-flex flex-column gap-2 small">
+              <div class="d-flex justify-content-between align-items-center gap-3 py-1" style="border-bottom:1px solid var(--cv-border);">
+                <span class="text-muted text-nowrap">File Cipher</span>
+                <span class="font-mono text-emerald text-end" id="crypto-cipher">AES-256-GCM</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center gap-3 py-1" style="border-bottom:1px solid var(--cv-border);">
+                <span class="text-muted text-nowrap">Key Wrapping</span>
+                <span class="font-mono text-end" id="crypto-keywrap">RSA-3072 OAEP</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center gap-3 py-1" style="border-bottom:1px solid var(--cv-border);">
+                <span class="text-muted text-nowrap">Password KDF</span>
+                <span class="font-mono text-end" id="crypto-kdf">Argon2id</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center gap-3 py-1" style="border-bottom:1px solid var(--cv-border);">
+                <span class="text-muted text-nowrap">Integrity</span>
+                <span class="font-mono text-end" id="crypto-integrity">GCM Tag + SHA-256</span>
+              </div>
+              <div class="d-flex justify-content-between align-items-start gap-3 pt-1">
+                <span class="text-muted text-nowrap">Model</span>
+                <span class="text-end" id="crypto-arch">Server-Assisted</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-card">
+            <h3 class="h6 font-display fw-semibold mb-3">Quick Actions</h3>
+            <div class="d-grid gap-2">
+              <a href="/upload.html" class="btn btn-soft-emerald text-start"><i class="bi bi-cloud-arrow-up me-2"></i>Encrypt &amp; Upload File</a>
+              <a href="/files.html" class="btn btn-outline-slate text-start"><i class="bi bi-folder2-open me-2"></i>Browse My Files</a>
+              <a href="/shared-with-me.html" class="btn btn-soft-info text-start"><i class="bi bi-inbox me-2"></i>Open Shared With Me</a>
+              <a href="/profile.html" class="btn btn-outline-slate text-start"><i class="bi bi-key me-2"></i>View RSA-3072 Public Key</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
